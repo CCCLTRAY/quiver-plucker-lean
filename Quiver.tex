@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[a4paper,textwidth=158mm,textheight=242mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{144D60}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Plucker sections of principal quiver Grassmannians in expected dimension}]{hyperref}
+\makeatletter
+\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{ink} QUIVER GRASSMANNIANS\hfil RESEARCH DRAFT \quad 14 DECEMBER 2026}\vskip 4pt\hrule height 0.35pt}}
+\let\@evenhead\@oddhead
+\makeatother
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pl}{\operatorname{Pl}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sch}{\mathbf S}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bigrule}{\par\medskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}\par}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\noindent{\color{ink}\bfseries\LARGE Pl\"ucker sections of principal quiver\\[3pt]
+Grassmannians in expected dimension\par}
+\medskip
+\noindent\textbf{Abstract.}
+We give a proof of Fedotov and Feigin's Conjecture 7.3, including reducible
+fibers. Two observations separate the geometric and cohomological issues.
+At every subrepresentation of a Dynkin representation, derivatives of actual
+curves span the scheme tangent space. In expected dimension this implies
+reducedness. A local count of Bott inversions then gives vanishing for all
+nonnegative twists of the Koszul resolution. We also derive the equality
+criterion in Conjecture 7.1. A separate appendix treats generators of the
+multihomogeneous ideal on the same locus.
+\bigrule
+
+\section{Statement}
+Work over $\CC$. Fix a Dynkin quiver $Q$ of any orientation, with vertex
+set $Q_0$ and arrow set $Q_1$. Let $P$ be projective and $I$ injective, of
+dimension vectors $a,b$, respectively. Assume $a_i,b_i>0$ throughout.
+For a representation $M$ on spaces $V_i$ of dimensions $a_i+b_i$, put
+\[
+ Y=\prod_{i\in Q_0}\Gr(a_i,V_i),\qquad
+ E=\bigoplus_{\alpha:i\to j} S_i^\vee\otimes R_j,\qquad
+ L_m=\bigotimes_i(\det S_i^\vee)^{m_i}.
+\]
+Here $S_i,R_i$ are the tautological subbundle and quotient bundle, pulled
+back to $Y$. Let $Z$ be the zero scheme of the section of $E$ with entries
+$S_i\to V_i\xrightarrow{M_\alpha}V_j\to R_j$. Thus $X=Z_{\rm red}$ parametrizes
+subrepresentations of dimension $a$. Write $\Pl_m(M)$ for the image of
+multihomogeneous Pl\"ucker polynomials of degree $m$ on $X$, as in
+\cite[\S7]{FF}. The expected dimension is
+\[
+ D=\dim Y-\rk E=\langle a,b\rangle
+   =\sum_i a_i b_i-\sum_{\alpha:i\to j}a_i b_j.
+\]
+\begin{thm}\label{main}
+If $X$ is nonempty of dimension $D$, then $Z=X$ is a local complete
+intersection. For every $m\in\mathbb Z_{\ge0}^{Q_0}$,
+\[
+ \HH^0(Y,L_m)\twoheadrightarrow \HH^0(X,L_m|_X)=\Pl_m(M),
+ \qquad \HH^k(X,L_m|_X)=0\quad(k>0).
+\]
+In particular $\dim\Pl_m(M)$ depends only on $Q,a,b,m$ on this locus.
+\end{thm}
+For Conjecture 7.3 take one copy of each indecomposable projective in $P$
+and of each indecomposable injective in $I$. No hypothesis on the number of
+irreducible components is needed. We discuss the wider scope of the statement
+and an apparent conflict with \cite[Remark 7.2]{FF} in Section~\ref{scope}.
+
+\paragraph{A reducible example.}
+For $1\to 2$ let $a=(1,2)$, $b=(2,1)$. The ambient product is
+$\mathbb P^2\times(\mathbb P^2)^\vee$. For a rank-one arrow $u\ell$,
+the pair $([x],[h])$ with second subspace $\ker h$ belongs to $Z$ precisely
+when $\ell(x)h(u)=0$. The two divisors have dimension $3=D$ and meet along
+$\mathbb P^1\times\mathbb P^1$. At their intersection tangent vectors to
+the two branches span the ambient tangent space, although neither branch
+alone supplies all tangent directions. This also distinguishes generation
+by quadrics from primality: the ideal in this example is not prime.
+
+\newpage
+\section{Actual curves and scheme tangent spaces}
+
+The first argument works for any dimension vector of a subrepresentation.
+Let $U\subset M$ be a closed point of $Z$, and write $W=M/U$. The usual
+tangent space formula is
+\begin{equation}\label{tan}
+ T_UZ=\Hom_Q(U,W).
+\end{equation}
+Indeed a tangent vector to $Y$ consists of linear maps $f_i:U_i\to W_i$,
+where $W_i=V_i/U_i$. Linearizing the arrow conditions gives
+$W_\alpha f_i=f_j U_\alpha$ for every $\alpha:i\to j$. See also
+\cite[\S2]{CI} for the quiver Grassmannian construction.
+
+\begin{lemma}\label{curve}
+Suppose $U$ is a direct sum of rigid representations. Then
+$T_U X=T_U Z$ inside $T_UY$.
+\end{lemma}
+\begin{proof}
+By additivity of \eqref{tan}, it suffices to realize a tangent vector
+supported on a single rigid summand. Write $U=A\oplus B$ with
+$\Ext^1_Q(A,A)=0$. Given $f:A\to W$, consider the exact sequence
+\[
+ 0\longrightarrow A\xrightarrow{j} M/B\xrightarrow{\pi}W\longrightarrow0 .
+\]
+Applying $\Hom_Q(A,-)$ shows that $f$ lifts to a morphism
+$g:A\to M/B$. Let $p:M\to M/B$ be the quotient. For $t$ in an open
+neighborhood of $0$ in $\mathbb A^1$, define
+\[
+ j_t=j+tg,\qquad U(t)=p^{-1}\bigl(j_t(A)\bigr).
+\]
+At each vertex $j_t$ has full column rank near $0$, since $j$ does. Thus
+the images are subbundles on a common open set, and their inverse images
+define a morphism to $Z$. The parameter space is reduced, so the morphism
+factors through $X$. Its value at $0$ is $U$.
+
+The derivative vanishes on $B$, which stays fixed. On $A$ it is
+$g$ modulo $j(A)$, namely $\pi g=f$. Equivalently, at each vertex lift
+$g_i$ linearly to $M_i$ and differentiate the frame given by a fixed basis of
+$B_i$ and the moving basis of $A_i$. Changing the lift adds vectors of $B_i$.
+This realizes $(f,0)$ in $T_U X$. These vectors span $T_UZ$ as $A$ ranges
+over the summands. The reverse inclusion follows from $X\hookrightarrow Z$.
+\end{proof}
+
+\begin{prop}\label{red}
+Every Dynkin quiver Grassmannian with its arrow zero scheme structure
+is generically reduced on each component. In expected dimension it is reduced.
+\end{prop}
+\begin{proof}
+Every indecomposable representation of a Dynkin quiver is rigid by the
+Dynkin classification. At a smooth point of $X$, Lemma~\ref{curve} gives
+$\dim T_U Z=\dim_U X=\dim_U Z$, so the local ring of $Z$ is regular.
+Such points are dense on each component over $\CC$.
+
+If $\dim X=D$, the height theorem forces every component to have
+codimension exactly $\rk E$ in $Y$. The local equations of the section
+therefore form a regular sequence in the regular ambient local rings.
+Thus $Z$ is Cohen--Macaulay. It satisfies Serre's $S_1$ and, by the first
+part, $R_0$, hence is reduced.
+\end{proof}
+
+\newpage
+\section{A bound on Bott inversions}
+
+In this section $Q$ may be any finite acyclic quiver. Projectivity and
+injectivity give the two inequalities
+\begin{equation}\label{ineq}
+ \sum_{\alpha:j\to i} a_j\le a_i,\qquad
+ \sum_{\alpha:i\to j} b_j\le b_i.
+\end{equation}
+Indeed the respective differences count copies of the projective and
+injective at $i$, by sorting nontrivial paths by their last or first arrow.
+
+\begin{lemma}\label{bott}
+For $m\ge0$ componentwise,
+$\HH^q(Y,\bigwedge^p E^\vee\otimes L_m)=0$ whenever $p>0$ and $q\ge p$.
+\end{lemma}
+\begin{proof}
+Write $p=\sum_\alpha p_\alpha$ and apply the exterior Cauchy formula to
+each arrow factor. For $\alpha:i\to j$ its summands are
+\[
+ \Sch_{\rho_\alpha}S_i\otimes\Sch_{\rho_\alpha^{\mathsf t}}R_j^\vee,
+ \qquad |\rho_\alpha|=p_\alpha,\quad
+ \ell(\rho_\alpha)\le a_i,\quad(\rho_\alpha)_1\le b_j.
+\]
+After the Littlewood--Richardson rule at vertex $i$, suppress its index
+and write $a=a_i$, $b=b_i$, $m=m_i$ locally. The resulting factor is
+\[
+ \Sch_\lambda S\otimes\Sch_\mu R^\vee\otimes(\det S^\vee)^m,
+ \qquad |\lambda|=\sum_{\alpha:i\to j}p_\alpha,\quad
+ |\mu|=\sum_{\alpha:j\to i}p_\alpha .
+\]
+The first row of a tensor product constituent is at most the sum of the
+first rows of its factors. Thus $\lambda_1\le b$, $\mu_1\le a$ by
+\eqref{ineq}. Pad $\lambda,\mu$ by zeros to lengths $a,b$.
+
+In the convention of \cite[Theorem 2.2]{LW}, apply Borel--Weil--Bott to
+the weight
+\[
+ (-\mu_b,\ldots,-\mu_1,\lambda_1-m,\ldots,\lambda_a-m).
+\]
+Adding $(a+b-1,\ldots,0)$ and subtracting the common constant $a-1$
+gives $(B_b,\ldots,B_1,A_1,\ldots,A_a)$ with
+\[
+  A_r=\lambda_r-r+1-m,\qquad B_c=c-\mu_c .
+\]
+A repetition kills all cohomology. Otherwise the entries are distinct
+integers in $[1-a-m,b]$, decreasing within each block. The cohomological
+degree is $q_i=\#\{(r,c): A_r>B_c\}$. Below $A_r$ there are already $a-r$
+entries from its own block. Above $B_c$ there are $b-c$ from its block. Thus
+\begin{align*}
+ \#\{c:B_c<A_r\}&\le A_r-(1-a-m)-(a-r)=\lambda_r,\\
+ \#\{r:A_r>B_c\}&\le b-B_c-(b-c)=\mu_c .
+\end{align*}
+In particular $q_i\le\min(|\lambda|,|\mu|)$. For $p>0$ the subquiver of
+positive-degree arrows and their endpoints has a source. There
+$|\mu|=0<|\lambda|$, making the outgoing bound strict. By K\"unneth,
+$q=\sum_i q_i<\sum_\alpha p_\alpha=p$.
+\end{proof}
+
+\newpage
+\section{Sections and the Hilbert function}\label{scope}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Proposition~\ref{red}, the Koszul complex of the section resolves
+$\OO_X$. Twisting by $L_m$ gives the hypercohomology spectral sequence
+\begin{equation}\label{ss}
+ E_1^{-p,q}=\HH^q(Y,\textstyle\bigwedge^p E^\vee\otimes L_m)
+ \quad\Longrightarrow\quad \HH^{q-p}(X,L_m|_X).
+\end{equation}
+Lemma~\ref{bott} puts every nonzero term with $p>0$ in negative total
+degree. At $p=0$, Borel--Weil on each factor leaves only $\HH^0(Y,L_m)$.
+Thus all positive cohomology on $X$ vanishes. In total degree zero the
+only term is a quotient of $\HH^0(Y,L_m)$, since no differential leaves
+the rightmost column. The edge map is restriction.
+
+On each Grassmannian the multiplication map from degree-one Pl\"ucker
+sections to sections of a nonnegative power is onto by Borel--Weil:
+its image is a nonzero invariant subspace of an irreducible representation.
+Taking products identifies the image on $X$ with $\Pl_m(M)$. Finally
+\begin{equation}\label{chi}
+ \dim\Pl_m(M)=\sum_{p=0}^{\rk E}(-1)^p
+       \chi(Y,\textstyle\bigwedge^p E^\vee\otimes L_m).
+\end{equation}
+The right side is independent of the arrow maps.
+\end{proof}
+
+\begin{cor}\label{criterion}
+Let $M_0$ lie in the open orbit of the representation space. Then
+\[
+ \dim X=D
+ \quad\Longleftrightarrow\quad
+ \dim\Pl_m(M)=\dim\Pl_m(M_0)\quad\text{for every }m\ge0 .
+\]
+\end{cor}
+\begin{proof}
+The universal incidence projects properly to the representation space,
+so its image is closed. At the inclusion $P\subset P\oplus I$ the vertical
+arrow derivative is surjective, since its cokernel is $\Ext^1_Q(P,I)=0$.
+The projection is therefore smooth there. Its image contains an open
+set, hence is the whole space. In particular all fibers are nonempty.
+The open-orbit representation $M_0$ is rigid. For any $U\subset M_0$,
+the maps
+$\Ext^1_Q(M_0,M_0)\to\Ext^1_Q(U,M_0)\to\Ext^1_Q(U,M_0/U)$
+are onto by heredity. Hence the tangent dimension is $D$, giving the
+forward implication by \eqref{chi}. Conversely, equality in all diagonal
+degrees implies equality of Hilbert polynomials in the Segre--Pl\"ucker
+embedding, and thus equality of dimensions.
+\end{proof}
+
+\noindent\textbf{Scope.}
+This proves the equality criterion of \cite[Conjecture 7.1]{FF}.
+The separate lower bound in each degree for fibers of larger dimension
+is left open here. For the equality criterion the proof also permits
+repeated summands with positive dimension vectors. This implication appears to conflict with
+the assertion about degenerations to $P\oplus I$ in \cite[Remark 7.2]{FF}.
+Such fibers have expected dimension \cite[Theorem A]{CFR}. No explicit
+counterexample is specified in that remark. Appendix~B gives a direct check with repeated summands. It does not identify the source of the discrepancy.
+
+\newpage
+\appendix
+\section{Quadratic path relations in expected dimension}
+
+We give a separate consequence of the degree $-1$ terms of \eqref{ss}.
+For a nonempty directed path $\pi:s\to t$, let $M_\pi:V_s\to V_t$ be
+the composite. Contract its section of $S_s^\vee\otimes R_t$ with
+sections of
+\[
+       (S_s\otimes\det S_s^\vee)\boxtimes
+       (R_t^\vee\otimes\det S_t^\vee).
+\]
+The resulting forms of bidegree $(1,1)$ are the path quadrics. In
+coordinates these are \cite[(3.2)]{FF}: contract the source Pl\"ucker
+vector by an $(a_s-1)$-covector, apply $M_\pi$, then wedge with the
+target Pl\"ucker vector and pair with an $(a_t+1)$-covector. For a
+single arrow this is the scheme-theoretic incidence equation of
+\cite{LoW}.
+
+\begin{prop}\label{path}
+Under the hypotheses of Theorem~\ref{main}, the multihomogeneous ideal
+of $X$ is generated by the ordinary Pl\"ucker relations at the vertices
+and the path quadrics. This gives the generation assertion of
+\cite[Conjecture 3.1]{FF} on the expected-dimension locus.
+\end{prop}
+
+\begin{proof}
+Fix $m$. We compute the kernel of restriction from $\HH^0(Y,L_m)$.
+Call a path admissible if its two endpoint twists are positive and every
+internal twist is zero.
+
+\emph{Step 1. Identify the sources of relations.}
+The only incoming differentials at $(0,0)$ have sources
+$E_p^{-p,p-1}$ with $p\ge1$. In a nonzero summand of $E_1^{-p,p-1}$,
+write $o_i,u_i$ for the sums of the outgoing and incoming exterior degrees.
+By Lemma~\ref{bott},
+\[
+ o_i-q_i,\ u_i-q_i\ge0,\qquad
+ \sum_i(o_i-q_i)=\sum_i(u_i-q_i)=1 .
+\]
+An active source uses the entire first unit and an active sink the second.
+Thus there is unit flow from one source to one sink, balanced elsewhere.
+Acyclicity forces a single path of length $p$ with all degrees one:
+subtracting a source-to-sink path leaves a nonnegative balanced acyclic flow,
+which is zero.
+
+Its inner factors are $S_i\otimes R_i^\vee=\Omega^1_{\Gr(a_i,V_i)}$,
+each required to contribute in degree one. In the notation of
+Lemma~\ref{bott}, $\lambda=\mu=(1)$ there. The one possible inversion
+is $1-m_i>0$, so $m_i=0$ and the sorted weight is trivial after the
+Bott shift. The contribution is one-dimensional. At the endpoints
+the factors are $S_s$ and $R_t^\vee$ with the indicated twists. A zero
+twist at either gives a repeated entry. For positive twists only degree
+zero occurs. Consequently
+\[
+  E_1^{-p,p-1}\simeq
+  \bigoplus_{\substack{\pi:s\to t\ {\rm admissible}\\|\pi|=p}}
+  C_\pi,\qquad
+  C_\pi=\HH^0(Y,S_s\otimes R_t^\vee\otimes L_m).
+\]
+
+\newpage
+\noindent\emph{Step 2. Compute a path image with independent arrow variables.}
+Use just the arrows of one admissible path $\pi$ and keep all factors of
+$Y$. Replace the arrow entries by independent variables, with polynomial
+ring $T$ graded separately by arrow. The universal section on
+$Y\times\operatorname{Spec}T$ is regular: for fixed subspaces, the map
+from the arrow spaces onto the incidence bundle is surjective. Its
+zero scheme is a vector bundle over $Y$.
+
+In the resulting Koszul spectral sequence, assign to each exterior
+generator the degree of its arrow. The differentials preserve multidegree.
+In degree one in every path arrow the sole possible source into $(0,0)$
+is $C_\pi$ on page $p$: a proper nonempty subpath has an endpoint
+with twist zero. Thus the kernel of restriction in this degree has dimension
+at most $\dim C_\pi$.
+
+Contraction with the universal composite maps $C_\pi$ into this kernel,
+since the subbundle inclusions along the arrows compose scheme-theoretically.
+This map is injective. At every point of $Y$, the composites obtained by
+varying the matrices span $\Hom(S_s,R_t)$ in the fiber: any rank-one map
+can be lifted at the endpoints and factored through lines at the internal
+vertices. The pairing therefore detects every nonzero section.
+The kernel is exactly this contraction image, and it is the image of $d_p$.
+
+\emph{Step 3. Specialize and include the path.}
+Evaluate the variables at the given matrices and include the path Koszul
+complex in the full complex. These are filtered chain maps (use a fixed
+affine \v Cech cover on $Y$), so they commute with $d_p$. On the first
+page each $C_\pi$ maps identically to its summand. For $r<p$ the outgoing
+differentials from $(-p,p-1)$ land in total degree zero in a negative
+column, hence vanish by Lemma~\ref{bott}. Its page-$p$ term is therefore
+a quotient of its first-page term. The path sources together still span
+that quotient, even when specialization creates extra relations among them.
+At $(0,0)$ the comparison simply evaluates sections modulo the images
+of earlier differentials. Induction on $p$ now gives precisely the sum of
+the specialized contraction images as the kernel of restriction.
+
+\emph{Step 4. Return to Pl\"ucker polynomials.}
+At twist one the endpoint section spaces are
+$\bigwedge^{a_s-1}V_s^\vee$ and $\bigwedge^{a_t+1}V_t^\vee$,
+respectively, by Borel--Weil. Increasing either twist gives a surjective
+multiplication map from these sections times ordinary determinant sections:
+the map is equivariant, nonzero, and its target is irreducible. The other
+factors contribute ordinary sections. Hence every contraction is a sum of
+multiples of the stated quadrics. All path quadrics vanish on $X$.
+Adding the classical Pl\"ucker ideals, which present the section ring of
+$Y$, proves the assertion.
+\end{proof}
+
+\newpage
+\section{An independent rank check with repeated summands}
+
+Take $Q:1\to2\to3$, $a=(1,2,4)$ and $b=(4,2,1)$. Thus $P$ has
+multiplicities $(1,1,2)$ and $I$ has multiplicities $(2,1,1)$.
+A point is a line $[x]$, a two-plane $U$ with Pl\"ucker vector $w$, and
+a hyperplane $\ker h$. For arrows
+$F:\CC^5\to\CC^4$ and $G:\CC^4\to\CC^5$ we need $Fx\in U$ and
+$hGU=0$. Here $D=8$. The following ranks refer to the reduced varieties.
+\[
+\begin{array}{lccc}
+\hline
+ &(\rk F,\rk G,\rk GF)&\dim\Pl_{(1,0,1)}&\dim\Pl_{(1,1,1)}\\
+\hline
+\text{Open orbit}&(4,4,4)&24&110\\
+P\oplus I &(3,3,2)&24&110\\
+\text{Reducible fiber}&(2,2,1)&24&110\\
+\hline
+\end{array}
+\]
+For the last row put $d=\dim(U\cap\operatorname{im}F)$ and
+$e=\dim(U\cap\ker G)$. The fiber over $U$ has dimension $4+d+e$.
+Each condition $d\ge1$ or $e\ge1$ is an irreducible Schubert divisor
+in $\Gr(2,4)$, and the two are distinct. The loci $d=2$ and $e=2$
+are points. Thus the dimension is at most eight, attained both over
+the open stratum and over the general point of either divisor.
+The resulting closures are distinct components.
+
+The accompanying \texttt{check\_quiver.py} uses no cohomology.
+In degree $(1,0,1)$ there are 25 monomials and the relation $hGFx=0$.
+In degree $(1,1,1)$ there are 150 monomials. The four coefficients of
+$Fx\wedge w$ multiplied by the five coordinates of $h$, and the four
+coefficients of $\iota_{hG}w$ multiplied by the five coordinates of $x$,
+give 40 independent relations in each row. For matching lower bounds
+the script evaluates monomials on integer representatives of actual
+points. All ranks used as lower bounds, for both equations and evaluations,
+are certified by elimination modulo $1\,000\,003$: a nonzero minor modulo
+this prime is nonzero over $\CC$. The finite check is independent of the
+proof and does not settle any other multidegree.
+
+\small
+\begin{thebibliography}{CFR}
+\bibitem[CI]{CI} G. Cerulli Irelli,
+\emph{Three lectures on quiver Grassmannians}, \arxiv{2003.08265}.
+\bibitem[CFR]{CFR} G. Cerulli Irelli, E. Feigin and M. Reineke,
+\emph{Extremality of principal quiver Grassmannians}, \arxiv{2607.20336}.
+\bibitem[FF]{FF} S. Fedotov and E. Feigin,
+\emph{PrIncipal quiver Grassmannians: conjectures}, \arxiv{2512.09731}.
+\bibitem[LoW]{LoW} O. Lorscheid and T. Weist,
+\emph{Pl\"ucker relations for quiver Grassmannians}, \arxiv{1607.01058}.
+\bibitem[LW]{LW} A. C. L\H{o}rincz and J. Weyman,
+\emph{Free resolutions of orbit closures of Dynkin quivers}, \arxiv{1801.00193}.
+\end{thebibliography}
+\bigrule
+\noindent\small\textit{Status.} AI-generated research draft for independent
+review. No claim of priority or formal verification is made.
+\end{document}

@@ -1,0 +1,7 @@
+name = "quiver-plucker-lean"
+version = "0.1.0"
+defaultTargets = ["Sections"]
+
+[[lean_lib]]
+name = "Sections"
+roots = ["Bott", "Frames", "Weights", "Sections"]
