@@ -4,4 +4,4 @@ defaultTargets = ["Sections"]
 
 [[lean_lib]]
 name = "Sections"
-roots = ["Bott", "Frames", "Weights", "Sections"]
+roots = ["Bott", "Frames", "Tangent", "Weights", "Sections"]

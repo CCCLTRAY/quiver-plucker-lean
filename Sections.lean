@@ -1,5 +1,5 @@
 import Weights
-import Frames
+import Tangent
 
 /-! Numerical consequences of the Koszul spectral sequence.
 Columns are indexed by p ≥ 0 (geometric column -p).
@@ -70,6 +70,8 @@ theorem sections (w : Weights S) :
 #print axioms retraction
 #print axioms derivative
 #print axioms arc
+#print axioms summandArc
+#print axioms tangent
 #print axioms localBound
 #print axioms strict
 #print axioms cutBound
